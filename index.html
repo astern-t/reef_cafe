@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reef Café Puerto Princesa - Modern Island Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --bg-primary: #0f0f23;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a9c0;
+            --accent: #00d4ff;
+            --accent-secondary: #ff6b6b;
+            --shadow-light: rgba(255, 255, 255, 0.1);
+            --shadow-dark: rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent: #0ea5e9;
+            --accent-secondary: #ef4444;
+            --shadow-light: rgba(255, 255, 255, 0.8);
+            --shadow-dark: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .neumorphic {
+            background: var(--bg-card);
+            box-shadow: 
+                12px 12px 24px var(--shadow-dark),
+                -12px -12px 24px var(--shadow-light);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .neumorphic-inset {
+            background: var(--bg-card);
+            box-shadow: 
+                inset 8px 8px 16px var(--shadow-dark),
+                inset -8px -8px 16px var(--shadow-light);
+            border-radius: 20px;
+        }
+
+        .neumorphic-btn {
+            background: var(--bg-card);
+            box-shadow: 
+                8px 8px 16px var(--shadow-dark),
+                -8px -8px 16px var(--shadow-light);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .neumorphic-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                12px 12px 24px var(--shadow-dark),
+                -12px -12px 24px var(--shadow-light);
+        }
+
+        .neumorphic-btn:active {
+            transform: translateY(0);
+            box-shadow: 
+                inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+        }
+
+        .pill-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 8px;
+        }
+
+        .nav-item {
+            padding: 12px 24px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, 
+                var(--bg-primary) 0%, 
+                var(--bg-secondary) 50%, 
+                var(--bg-card) 100%);
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(2) { animation-delay: -2s; }
+        .floating-element:nth-child(3) { animation-delay: -4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(5deg); }
+            66% { transform: translateY(-10px) rotate(-5deg); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 
+                20px 20px 40px var(--shadow-dark),
+                -20px -20px 40px var(--shadow-light);
+        }
+
+        .theme-toggle {
+            width: 60px;
+            height: 30px;
+            background: var(--bg-card);
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 
+                inset 4px 4px 8px var(--shadow-dark),
+                inset -4px -4px 8px var(--shadow-light);
+        }
+
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: var(--accent);
+            border-radius: 50%;
+            top: 4px;
+            left: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="light"] .theme-toggle::after {
+            transform: translateX(30px);
+            background: var(--accent-secondary);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .visitor-badge {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 50px;
+            padding: 12px 24px;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.3);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 80px 0;
+        }
+
+        @media (max-width: 768px) {
+            .pill-nav {
+                border-radius: 20px;
+                padding: 4px;
+            }
+            
+            .nav-item {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modern Pill Navigation -->
+    <nav class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 pill-nav">
+        <div class="flex items-center space-x-2">
+            <div class="flex space-x-1">
+                <a href="#home" class="nav-item active text-sm font-medium">Home</a>
+                <a href="#menu" class="nav-item text-sm font-medium">Menu</a>
+                <a href="#about" class="nav-item text-sm font-medium">About</a>
+                <a href="#location" class="nav-item text-sm font-medium">Visit</a>
+            </div>
+            <div class="w-px h-6 bg-white bg-opacity-20 mx-2"></div>
+            <div class="theme-toggle" onclick="toggleTheme()"></div>
+        </div>
+    </nav>
+
+    <!-- Revolutionary Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative hero-gradient overflow-hidden">
+        <!-- Floating Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="floating-element absolute top-20 left-10 w-20 h-20 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full opacity-20"></div>
+            <div class="floating-element absolute top-40 right-20 w-16 h-16 bg-gradient-to-r from-pink-400 to-red-500 rounded-full opacity-20"></div>
+            <div class="floating-element absolute bottom-40 left-1/4 w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-full opacity-20"></div>
+        </div>
+
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="slide-in">
+                <div class="inline-block neumorphic p-4 mb-8">
+                    <i class="fas fa-anchor text-4xl" style="color: var(--accent);"></i>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black mb-6 gradient-text leading-tight">
+                    Reef Café
+                </h1>
+                <p class="text-xl md:text-2xl mb-4 font-light" style="color: var(--text-secondary);">
+                    Where Island Dreams Meet Culinary Excellence
+                </p>
+                <p class="text-lg mb-12 max-w-2xl mx-auto leading-relaxed" style="color: var(--text-secondary);">
+                    Experience Puerto Princesa's most innovative dining destination, where fresh island flavors blend with modern culinary artistry in the heart of Palawan.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button class="neumorphic-btn px-8 py-4 text-lg font-semibold group" onclick="scrollToSection('menu')">
+                        <i class="fas fa-utensils mr-3 group-hover:rotate-12 transition-transform"></i>
+                        Explore Menu
+                    </button>
+                    <button class="neumorphic-btn px-8 py-4 text-lg font-semibold group" onclick="scrollToSection('location')">
+                        <i class="fas fa-compass mr-3 group-hover:rotate-180 transition-transform"></i>
+                        Find Us
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Revolutionary Menu Section -->
+    <section id="menu" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 slide-in">
+                <h2 class="text-5xl md:text-6xl font-black mb-6 gradient-text">Signature Creations</h2>
+                <p class="text-xl" style="color: var(--text-secondary);">Crafted with passion, served with pride</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="neumorphic p-8 card-hover slide-in">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 neumorphic-inset flex items-center justify-center">
+                            <span class="text-3xl">🍔</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 gradient-text">Surf & Turf Deluxe</h3>
+                        <p style="color: var(--text-secondary);" class="leading-relaxed">
+                            Premium beef patty meets fresh island seafood in our signature creation that defines ocean-to-table dining.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="neumorphic p-8 card-hover slide-in">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 neumorphic-inset flex items-center justify-center">
+                            <span class="text-3xl">🍉</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 gradient-text">Tropical Watermelon Bliss</h3>
+                        <p style="color: var(--text-secondary);" class="leading-relaxed">
+                            Our legendary fresh watermelon shake that captures the essence of Palawan's tropical paradise.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="neumorphic p-8 card-hover slide-in">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 neumorphic-inset flex items-center justify-center">
+                            <span class="text-3xl">🍛</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 gradient-text">Island Power Bowls</h3>
+                        <p style="color: var(--text-secondary);" class="leading-relaxed">
+                            Nutrient-rich bowls featuring locally-sourced ingredients and bold island flavors.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="neumorphic p-8 card-hover slide-in">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 neumorphic-inset flex items-center justify-center">
+                            <span class="text-3xl">🍗</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 gradient-text">Spiced Chicken Kebab</h3>
+                        <p style="color: var(--text-secondary);" class="leading-relaxed">
+                            Perfectly grilled chicken infused with aromatic island spices and herbs.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="neumorphic p-8 card-hover slide-in">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 neumorphic-inset flex items-center justify-center">
+                            <span class="text-3xl">🧁</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 gradient-text">Morning Glory Muffins</h3>
+                        <p style="color: var(--text-secondary);" class="leading-relaxed">
+                            Hearty English breakfast muffins that start your island adventure right.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="neumorphic p-8 card-hover slide-in">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-6 neumorphic-inset flex items-center justify-center">
+                            <span class="text-3xl">🍹</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 gradient-text">Frozen Paradise</h3>
+                        <p style="color: var(--text-secondary);" class="leading-relaxed">
+                            Craft margaritas and cocktails that transport you to tropical bliss.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="neumorphic p-12 slide-in">
+                    <div class="text-center mb-12">
+                        <h2 class="text-5xl font-black mb-6 gradient-text">Our Story</h2>
+                        <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto mb-8"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <p class="text-lg leading-relaxed mb-6" style="color: var(--text-secondary);">
+                                "Food was amazing... the portions were generous... watermelon fruit shake was so good."
+                            </p>
+                            <div class="flex items-center mb-8">
+                                <div class="text-yellow-400 text-xl mr-4">⭐⭐⭐⭐⭐</div>
+                                <span class="font-semibold">- Verified Guest</span>
+                            </div>
+                            
+                            <p class="text-lg leading-relaxed mb-6" style="color: var(--text-secondary);">
+                                "Friendly staff, relaxing ambiance... a perfect spot to unwind."
+                            </p>
+                            <div class="flex items-center">
+                                <div class="text-yellow-400 text-xl mr-4">⭐⭐⭐⭐⭐</div>
+                                <span class="font-semibold">- Happy Customer</span>
+                            </div>
+                        </div>
+                        
+                        <div class="neumorphic-inset p-8">
+                            <h3 class="text-2xl font-bold mb-6 gradient-text">Why Choose Reef Café?</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-leaf text-green-400 mr-4"></i>
+                                    <span>Fresh, locally-sourced ingredients</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-heart text-red-400 mr-4"></i>
+                                    <span>Passionate culinary craftsmanship</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-star text-yellow-400 mr-4"></i>
+                                    <span>Exceptional guest experience</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt text-blue-400 mr-4"></i>
+                                    <span>Prime Puerto Princesa location</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Location Section -->
+    <section id="location" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 slide-in">
+                <h2 class="text-5xl md:text-6xl font-black mb-6 gradient-text">Visit Paradise</h2>
+                <p class="text-xl" style="color: var(--text-secondary);">Your island dining adventure awaits</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="neumorphic p-8 slide-in">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.8234567890123!2d118.7234567890123!3d9.7234567890123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a02c8b6de33f77%3A0x4c2e4a0c5b8a1234!2sReef%20Cafe%2C%20350%20Rizal%20Ave%2C%20Puerto%20Princesa%2C%20Palawan%2C%20Philippines!5e0!3m2!1sen!2sph!4v1234567890123!5m2!1sen!2sph"
+                        width="100%" 
+                        height="400" 
+                        style="border:0; border-radius: 16px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+                
+                <div class="neumorphic p-8 slide-in">
+                    <h3 class="text-3xl font-bold mb-8 gradient-text">Get In Touch</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="neumorphic-inset p-6 flex items-center">
+                            <div class="w-12 h-12 neumorphic flex items-center justify-center mr-6">
+                                <i class="fas fa-map-marker-alt text-red-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Address</h4>
+                                <p style="color: var(--text-secondary);">350 Rizal Avenue, Puerto Princesa City, Palawan, Philippines</p>
+                            </div>
+                        </div>
+                        
+                        <div class="neumorphic-inset p-6 flex items-center">
+                            <div class="w-12 h-12 neumorphic flex items-center justify-center mr-6">
+                                <i class="fas fa-clock" style="color: var(--accent);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Hours</h4>
+                                <p style="color: var(--text-secondary);">Daily 7:00 AM – 10:30 PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="neumorphic-inset p-6 flex items-center">
+                            <div class="w-12 h-12 neumorphic flex items-center justify-center mr-6">
+                                <i class="fas fa-phone text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Phone</h4>
+                                <p style="color: var(--text-secondary);">+63 968 751 8403</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 neumorphic p-6 text-center">
+                        <div class="text-2xl mb-2">🍹</div>
+                        <h4 class="font-bold text-lg mb-2 gradient-text">Happy Hour Special!</h4>
+                        <p style="color: var(--text-secondary);">Buy one, get one free cocktails daily!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social Media -->
+            <div class="mt-16 text-center slide-in">
+                <h3 class="text-3xl font-bold mb-8 gradient-text">Connect With Us</h3>
+                <div class="flex justify-center space-x-8">
+                    <a href="https://www.instagram.com/reefcafe.puertoprincesa/?hl=en" target="_blank" class="neumorphic-btn p-6 group">
+                        <i class="fab fa-instagram text-3xl text-pink-400 group-hover:scale-110 transition-transform"></i>
+                        <p class="mt-2 text-sm font-medium">@reefcafe.puertoprincesa</p>
+                    </a>
+                    
+                    <a href="https://www.facebook.com/ReefCafe.PuertoPrincesa/" target="_blank" class="neumorphic-btn p-6 group">
+                        <i class="fab fa-facebook text-3xl text-blue-400 group-hover:scale-110 transition-transform"></i>
+                        <p class="mt-2 text-sm font-medium">Reef Café Puerto Princesa</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Real Visitor Counter -->
+    <footer class="py-16" style="background: var(--bg-secondary);">
+        <div class="container mx-auto px-6">
+
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="text-center md:text-left">
+                    <h3 class="text-2xl font-bold mb-4 gradient-text">Reef Café</h3>
+                    <p style="color: var(--text-secondary);">Puerto Princesa's premier island dining destination</p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="#menu" class="block hover:text-blue-400 transition-colors" style="color: var(--text-secondary);">Menu</a>
+                        <a href="#about" class="block hover:text-blue-400 transition-colors" style="color: var(--text-secondary);">About</a>
+                        <a href="#location" class="block hover:text-blue-400 transition-colors" style="color: var(--text-secondary);">Location</a>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <h4 class="font-bold mb-4">Contact Info</h4>
+                    <p style="color: var(--text-secondary);" class="text-sm leading-relaxed">
+                        350 Rizal Avenue<br>
+                        Puerto Princesa City, Palawan<br>
+                        +63 968 751 8403
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center pt-8 border-t border-opacity-20" style="border-color: var(--text-secondary);">
+                <p style="color: var(--text-secondary);" class="text-sm">
+                    © 2024 Reef Café Puerto Princesa. All rights reserved. | Crafted with ❤️ for island lovers
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+
+
+        // Navigation functionality
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Active navigation highlighting
+        function updateActiveNav() {
+            const sections = ['home', 'menu', 'about', 'location'];
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let current = '';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                const rect = element.getBoundingClientRect();
+                if (rect.top <= 100 && rect.bottom >= 100) {
+                    current = section;
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = `${Math.random() * 0.5}s`;
+                    entry.target.classList.add('slide-in');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Observe elements for animation
+            document.querySelectorAll('.slide-in').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Navigation click handlers
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = item.getAttribute('href').substring(1);
+                    scrollToSection(target);
+                });
+            });
+            
+            // Scroll listener for active nav
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav();
+        });
+
+        // Smooth scroll behavior for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9721737744547a07',t:'MTc1NTY4ODI5OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
